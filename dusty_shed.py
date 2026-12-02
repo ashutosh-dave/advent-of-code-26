@@ -1,15 +1,14 @@
+
 from collections import Counter
-from functools import reduce
-from operator import mul
+from math import prod
 
-with open("input.txt", "r") as file:
-    ids = [int(line.strip()) for line in file if line.strip()]
+with open("input.txt") as f:
+    numbers = [int(line) for line in f if line.strip()]
 
-frequency = Counter(ids)
+frequencies = Counter(numbers)
+top_three = frequencies.most_common(3)
 
-top_three = frequency.most_common(3)
-
-answer = reduce(mul, (id for id, count in top_three), 1)
-
-print("Top 3 IDs:", top_three)
-print("Answer:", answer)
+print("Total entries:", len(numbers))
+print("Unique IDs:", len(frequencies))
+print("Top 3:", top_three)
+print("AoC Answer:", prod(number for number, _ in top_three))
